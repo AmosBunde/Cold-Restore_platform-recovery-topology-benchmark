@@ -7,7 +7,7 @@ servers: 1
 agents: 2
 ports:
   - port: 127.0.0.1:18083:30080
-    nodeFilters: [server:0]
+    nodeFilters: ["server:0:direct"]
 registries:
   config: |
     mirrors:
@@ -24,3 +24,12 @@ options:
         nodeFilters: [server:*]
       - arg: --disable=servicelb
         nodeFilters: [server:*]
+      # This machine's disk is 97% full. With the default thresholds (10% free on the
+      # node, 15% for images) the kubelet marks every node as under disk pressure and
+      # schedules nothing. A real node should be given the disk instead.
+      - arg: --kubelet-arg=eviction-hard=imagefs.available<1%,nodefs.available<1%
+        nodeFilters: [server:*, agent:*]
+      - arg: --kubelet-arg=eviction-minimum-reclaim=imagefs.available=1%,nodefs.available=1%
+        nodeFilters: [server:*, agent:*]
+      - arg: --kubelet-arg=image-gc-high-threshold=100
+        nodeFilters: [server:*, agent:*]

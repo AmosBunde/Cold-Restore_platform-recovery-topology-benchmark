@@ -65,8 +65,20 @@ class Probe:
         if failed:
             out["first_to_last_failure_seconds"] = round(failed[-1]["t"] - failed[0]["t"], 2)
         if since is not None:
-            later = [r for r in records if r["t"] >= since and r["ok"]]
-            out["seconds_to_next_success"] = round(later[0]["t"] - since, 3) if later else None
+            # `since` is taken just before the kill command is sent, and requests keep
+            # succeeding until the kill lands. So the outage starts at the first failure:
+            # recovery is measured from `since` to the first success after that failure,
+            # and is zero if nothing failed.
+            after = [r for r in records if r["t"] >= since]
+            first_bad = next((r for r in after if not r["ok"]), None)
+            if first_bad is None:
+                out["seconds_to_next_success"] = 0.0
+                out["seconds_to_last_failure"] = 0.0
+            else:
+                later = [r for r in after if r["ok"] and r["t"] > first_bad["t"]]
+                out["seconds_to_next_success"] = round(later[0]["t"] - since, 3) if later else None
+                last_bad = [r for r in after if not r["ok"]][-1]
+                out["seconds_to_last_failure"] = round(last_bad["t"] - since, 3)
         return out
 
 

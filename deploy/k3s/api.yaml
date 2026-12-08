@@ -1,5 +1,5 @@
 # Arm (c): two api replicas on k3s, replaced by a rolling update with a readiness check.
-# The database stays outside the cluster, on the host. IMAGE is substituted by
+# The database stays outside the cluster: its container is attached to the cluster network. IMAGE is substituted by
 # scripts/promote.sh with a reference by digest.
 apiVersion: apps/v1
 kind: Deployment
@@ -33,8 +33,8 @@ spec:
           image: IMAGE
           ports: [{containerPort: 8000}]
           env:
-            - {name: PGHOST, value: host.k3d.internal}
-            - {name: PGPORT, value: "15432"}
+            - {name: PGHOST, value: cr-db}
+            - {name: PGPORT, value: "5432"}
             - {name: PGDATABASE, value: meridian}
             - {name: PGUSER, value: cr_api}
             - {name: PGPASSWORD_FILE, value: /run/secrets/db/api_password}
