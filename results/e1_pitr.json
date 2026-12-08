@@ -52,13 +52,174 @@
         "rows": 1120000,
         "rows_at_end": 1240000
       }
+    },
+    {
+      "all_exact": true,
+      "archive_bytes": 100667733,
+      "backup_bytes": 71830484,
+      "backup_seconds": 2.12,
+      "layout": "compressed",
+      "load": {
+        "compress_seconds": 3.75,
+        "copy_seconds": 12.53,
+        "rows_per_second": 79777
+      },
+      "recovery_seconds": {
+        "max": 2.8,
+        "median": 2.7,
+        "min": 2.49,
+        "n": 3
+      },
+      "restores": [
+        {
+          "copy_seconds": 1.09,
+          "exact": true,
+          "max_trade_id": 1120000,
+          "recovery_seconds": 2.7,
+          "repeat": 0,
+          "replay_seconds": 1.62,
+          "rows": 1120000
+        },
+        {
+          "copy_seconds": 0.37,
+          "exact": true,
+          "max_trade_id": 1120000,
+          "recovery_seconds": 2.49,
+          "repeat": 1,
+          "replay_seconds": 2.11,
+          "rows": 1120000
+        },
+        {
+          "copy_seconds": 1.01,
+          "exact": true,
+          "max_trade_id": 1120000,
+          "recovery_seconds": 2.8,
+          "repeat": 2,
+          "replay_seconds": 1.79,
+          "rows": 1120000
+        }
+      ],
+      "rows": 1000000,
+      "table_bytes": 18161664,
+      "target": {
+        "max_trade_id": 1120000,
+        "rows": 1120000,
+        "rows_at_end": 1240000
+      }
+    },
+    {
+      "all_exact": true,
+      "archive_bytes": 67113301,
+      "backup_bytes": 614792850,
+      "backup_seconds": 3.66,
+      "layout": "plain",
+      "load": {
+        "copy_seconds": 35.89,
+        "rows_per_second": 139299
+      },
+      "recovery_seconds": {
+        "max": 4.03,
+        "median": 3.31,
+        "min": 2.16,
+        "n": 3
+      },
+      "restores": [
+        {
+          "copy_seconds": 2.52,
+          "exact": true,
+          "max_trade_id": 5120000,
+          "recovery_seconds": 3.31,
+          "repeat": 0,
+          "replay_seconds": 0.79,
+          "rows": 5120000
+        },
+        {
+          "copy_seconds": 1.36,
+          "exact": true,
+          "max_trade_id": 5120000,
+          "recovery_seconds": 2.16,
+          "repeat": 1,
+          "replay_seconds": 0.8,
+          "rows": 5120000
+        },
+        {
+          "copy_seconds": 1.63,
+          "exact": true,
+          "max_trade_id": 5120000,
+          "recovery_seconds": 4.03,
+          "repeat": 2,
+          "replay_seconds": 2.4,
+          "rows": 5120000
+        }
+      ],
+      "rows": 5000000,
+      "table_bytes": 561446912,
+      "target": {
+        "max_trade_id": 5120000,
+        "rows": 5120000,
+        "rows_at_end": 5240000
+      }
+    },
+    {
+      "all_exact": true,
+      "archive_bytes": 100667733,
+      "backup_bytes": 144077699,
+      "backup_seconds": 1.97,
+      "layout": "compressed",
+      "load": {
+        "compress_seconds": 13.73,
+        "copy_seconds": 52.8,
+        "rows_per_second": 94696
+      },
+      "recovery_seconds": {
+        "max": 3.94,
+        "median": 3.27,
+        "min": 1.44,
+        "n": 3
+      },
+      "restores": [
+        {
+          "copy_seconds": 2.01,
+          "exact": true,
+          "max_trade_id": 5120000,
+          "recovery_seconds": 3.94,
+          "repeat": 0,
+          "replay_seconds": 1.93,
+          "rows": 5120000
+        },
+        {
+          "copy_seconds": 0.42,
+          "exact": true,
+          "max_trade_id": 5120000,
+          "recovery_seconds": 1.44,
+          "repeat": 1,
+          "replay_seconds": 1.02,
+          "rows": 5120000
+        },
+        {
+          "copy_seconds": 1.2,
+          "exact": true,
+          "max_trade_id": 5120000,
+          "recovery_seconds": 3.27,
+          "repeat": 2,
+          "replay_seconds": 2.07,
+          "rows": 5120000
+        }
+      ],
+      "rows": 5000000,
+      "table_bytes": 90193920,
+      "target": {
+        "max_trade_id": 5120000,
+        "rows": 5120000,
+        "rows_at_end": 5240000
+      }
     }
   ],
   "machine": {
-    "free_disk_gb": 19.3,
-    "load_1m": 4.58,
-    "load_5m": 4.18,
-    "recorded_at": "2026-12-08T22:07:57+0300"
+    "free_disk_gb": 18.5,
+    "load_1m": 4.47,
+    "load_5m": 4.53,
+    "recorded_at": "2026-12-08T22:17:36+0300"
   },
   "page_cache": "warm: the backup had just been written when it was restored",
   "target_at_seconds": 60,
