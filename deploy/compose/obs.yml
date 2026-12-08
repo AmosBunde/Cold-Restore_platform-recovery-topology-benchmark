@@ -1,0 +1,43 @@
+# Prometheus with the service-level alerts, and three api instances used only by the
+# alert experiment (fault injection is switched on for them and nowhere else).
+x-api-obs: &api-obs
+  image: ${IMAGE:?run scripts/promote.sh first}
+  restart: always
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [cr]
+  environment:
+    PGHOST: db
+    PGDATABASE: meridian
+    PGUSER: cr_api
+    PGPASSWORD_FILE: /run/secrets/api_password
+    ALLOW_FAULT_INJECTION: "1"
+  secrets: [api_password]
+
+services:
+  api-obs-1:
+    <<: *api-obs
+    ports: ["127.0.0.1:18101:8000"]
+  api-obs-2:
+    <<: *api-obs
+    ports: ["127.0.0.1:18102:8000"]
+  api-obs-3:
+    <<: *api-obs
+    ports: ["127.0.0.1:18103:8000"]
+  prometheus:
+    image: prom/prometheus@sha256:508729e0e2d18e11fd742a5a5ca70e557b940a93948c3c95fd0123a6fd538b69
+    restart: always
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+      - promdata:/prometheus
+    ports: ["127.0.0.1:19090:9090"]
+    networks: [cr]
+
+volumes:
+  promdata:

@@ -1,0 +1,26 @@
+# k3d cluster for arm (c): one server, two agents, as containers on this machine.
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: cr
+servers: 1
+agents: 2
+ports:
+  - port: 127.0.0.1:18083:30080
+    nodeFilters: [server:0]
+registries:
+  config: |
+    mirrors:
+      "cr-registry:5000":
+        endpoint:
+          - http://cr-registry:5000
+options:
+  k3d:
+    wait: true
+    disableLoadbalancer: true
+  k3s:
+    extraArgs:
+      - arg: --disable=traefik
+        nodeFilters: [server:*]
+      - arg: --disable=servicelb
+        nodeFilters: [server:*]

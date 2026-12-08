@@ -1,0 +1,77 @@
+# Arm (c): two api replicas on k3s, replaced by a rolling update with a readiness check.
+# The database stays outside the cluster, on the host. IMAGE is substituted by
+# scripts/promote.sh with a reference by digest.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: api}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 20
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: api}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: IMAGE
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: PGHOST, value: host.k3d.internal}
+            - {name: PGPORT, value: "15432"}
+            - {name: PGDATABASE, value: meridian}
+            - {name: PGUSER, value: cr_api}
+            - {name: PGPASSWORD_FILE, value: /run/secrets/db/api_password}
+          volumeMounts:
+            - {name: db-secret, mountPath: /run/secrets/db, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8000}
+            periodSeconds: 1
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 3
+          lifecycle:
+            # Keep serving while the endpoint removal reaches every node.
+            preStop:
+              sleep: {seconds: 5}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 512Mi}
+      volumes:
+        - name: db-secret
+          secret: {secretName: api-db}
+        - name: tmp
+          emptyDir: {medium: Memory}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  type: NodePort
+  selector: {app: api}
+  ports:
+    - {port: 8000, targetPort: 8000, nodePort: 30080}

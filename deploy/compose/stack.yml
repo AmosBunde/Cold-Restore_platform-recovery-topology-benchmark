@@ -1,0 +1,103 @@
+# The platform on one host: database, schema migration, ingest and events.
+# The api is added by arm-a.yml (one replica) or arm-b.yml (two replicas behind a proxy).
+# IMAGE is an image reference by digest, written by scripts/promote.sh.
+name: cr
+
+x-service: &service
+  image: ${IMAGE:?run scripts/promote.sh first}
+  restart: always
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [cr]
+
+x-pg: &pg
+  PGHOST: db
+  PGDATABASE: meridian
+
+services:
+  db:
+    image: timescale/timescaledb@sha256:6f3411aa5a369291e3962b5cfc0d17eafb2da95d4f14ee15bdea09c570845f58
+    restart: always
+    environment:
+      POSTGRES_DB: meridian
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_command=test ! -f /archive/%f && cp %p /archive/%f
+      - -c
+      - archive_timeout=60
+    secrets: [postgres_password, ingest_password, events_password, api_password, backup_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - archive:/archive
+      - ../db/init-roles.sh:/docker-entrypoint-initdb.d/900-roles.sh:ro
+    ports: ["127.0.0.1:15432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d meridian"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    networks: [cr]
+
+  archive-init:
+    # The archive volume is created root-owned; the server writes to it as postgres.
+    image: timescale/timescaledb@sha256:6f3411aa5a369291e3962b5cfc0d17eafb2da95d4f14ee15bdea09c570845f58
+    user: root
+    entrypoint: ["sh", "-c", "chown postgres:postgres /archive"]
+    volumes: [archive:/archive]
+    network_mode: none
+
+  migrate:
+    <<: *service
+    restart: "no"
+    command: ["python", "-m", "coldrestore.migrate", "--layout", "hypertable"]
+    environment:
+      <<: *pg
+      PGUSER: postgres
+      PGPASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    depends_on:
+      db: {condition: service_healthy}
+
+  ingest:
+    <<: *service
+    command: ["python", "-m", "coldrestore.ingest", "--source", "${INGEST_SOURCE:-kraken}"]
+    environment:
+      <<: *pg
+      PGUSER: cr_ingest
+      PGPASSWORD_FILE: /run/secrets/ingest_password
+    secrets: [ingest_password]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  events:
+    <<: *service
+    command: ["python", "-m", "coldrestore.events"]
+    environment:
+      <<: *pg
+      PGUSER: cr_events
+      PGPASSWORD_FILE: /run/secrets/events_password
+    secrets: [events_password]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+networks:
+  cr:
+
+volumes:
+  pgdata:
+  archive:
+
+secrets:
+  postgres_password: {file: ../../secrets/postgres_password}
+  ingest_password: {file: ../../secrets/ingest_password}
+  events_password: {file: ../../secrets/events_password}
+  api_password: {file: ../../secrets/api_password}
+  backup_password: {file: ../../secrets/backup_password}

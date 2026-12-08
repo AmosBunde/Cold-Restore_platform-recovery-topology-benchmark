@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	reverse_proxy api1:8000 api2:8000 {
+		lb_policy round_robin
+		# A replica that refuses a connection is skipped and the request goes to the other.
+		lb_try_duration 3s
+		lb_try_interval 50ms
+		fail_duration 2s
+		health_uri /readyz
+		health_interval 500ms
+		health_timeout 500ms
+	}
+}

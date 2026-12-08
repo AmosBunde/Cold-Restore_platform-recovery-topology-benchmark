@@ -1,0 +1,32 @@
+# Arm (b): two api replicas behind a proxy. scripts/promote.sh replaces them one at a
+# time and waits for each to answer before touching the next.
+x-api: &api
+  image: ${IMAGE:?run scripts/promote.sh first}
+  restart: always
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [cr]
+  environment:
+    PGHOST: db
+    PGDATABASE: meridian
+    PGUSER: cr_api
+    PGPASSWORD_FILE: /run/secrets/api_password
+  secrets: [api_password]
+  depends_on:
+    db: {condition: service_healthy}
+
+services:
+  api1:
+    <<: *api
+    ports: ["127.0.0.1:18091:8000"]
+  api2:
+    <<: *api
+    ports: ["127.0.0.1:18092:8000"]
+  proxy:
+    image: caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: always
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    ports: ["127.0.0.1:18082:8080"]
+    networks: [cr]

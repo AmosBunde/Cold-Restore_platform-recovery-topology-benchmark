@@ -1,0 +1,20 @@
+# Arm (a): one api replica, recreated in place on every deploy.
+services:
+  api:
+    image: ${IMAGE:?run scripts/promote.sh first}
+    restart: always
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [cr]
+    environment:
+      PGHOST: db
+      PGDATABASE: meridian
+      PGUSER: cr_api
+      PGPASSWORD_FILE: /run/secrets/api_password
+      ALLOW_FAULT_INJECTION: ${ALLOW_FAULT_INJECTION:-0}
+    secrets: [api_password]
+    ports: ["127.0.0.1:18081:8000"]
+    depends_on:
+      db: {condition: service_healthy}

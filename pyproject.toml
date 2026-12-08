@@ -1,0 +1,53 @@
+[project]
+name = "coldrestore"
+version = "0.1.0"
+description = "A small market-data platform used to measure deploy, recovery and restore on two topologies"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.30",
+    "fastapi>=0.115",
+    "numpy>=2.1",
+    "prometheus-client>=0.21",
+    "uvicorn>=0.32",
+    "websockets>=14",
+]
+
+[dependency-groups]
+dev = [
+    "aiohttp>=3.11",
+    "httpx>=0.28",
+    "mypy>=1.13",
+    "pyarrow>=18",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/coldrestore"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
+ignore = ["S101", "S311", "S603", "S607", "S608"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["asyncpg.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

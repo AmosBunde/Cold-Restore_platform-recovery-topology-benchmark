@@ -1,0 +1,40 @@
+# Service level: 99.9% of api requests succeed in under 300 ms, over 30 days.
+# The error budget is 0.1%. Each alert needs a long and a short window to agree: the long
+# one shows the budget is really being spent, the short one shows it is still happening.
+groups:
+  - name: api-service-level
+    rules:
+      - record: api:sli_error_ratio:rate5m
+        expr: sum by (instance) (rate(sli_requests_total{outcome="bad"}[5m])) / sum by (instance) (rate(sli_requests_total[5m]))
+      - record: api:sli_error_ratio:rate30m
+        expr: sum by (instance) (rate(sli_requests_total{outcome="bad"}[30m])) / sum by (instance) (rate(sli_requests_total[30m]))
+      - record: api:sli_error_ratio:rate1h
+        expr: sum by (instance) (rate(sli_requests_total{outcome="bad"}[1h])) / sum by (instance) (rate(sli_requests_total[1h]))
+      - record: api:sli_error_ratio:rate6h
+        expr: sum by (instance) (rate(sli_requests_total{outcome="bad"}[6h])) / sum by (instance) (rate(sli_requests_total[6h]))
+
+      - alert: ApiErrorBudgetFastBurn
+        # 14.4 times too fast: 2% of the month's budget gone in one hour.
+        expr: api:sli_error_ratio:rate1h > (14.4 * 0.001) and api:sli_error_ratio:rate5m > (14.4 * 0.001)
+        labels: {severity: page}
+        annotations:
+          summary: "api is spending its error budget 14.4 times too fast"
+          runbook: runbooks/api-error-budget-fast-burn.md
+
+      - alert: ApiErrorBudgetSlowBurn
+        # 6 times too fast: 5% of the month's budget gone in six hours.
+        expr: api:sli_error_ratio:rate6h > (6 * 0.001) and api:sli_error_ratio:rate30m > (6 * 0.001)
+        labels: {severity: page}
+        annotations:
+          summary: "api is spending its error budget 6 times too fast"
+          runbook: runbooks/api-error-budget-slow-burn.md
+
+  - name: ingest
+    rules:
+      - alert: IngestStalled
+        expr: ingest_last_tick_age_seconds > 120 or rate(ingest_ticks_written_total[5m]) == 0
+        for: 5m
+        labels: {severity: page}
+        annotations:
+          summary: "no ticks written for five minutes"
+          runbook: runbooks/ingest-stalled.md
