@@ -63,14 +63,16 @@ class Block:
 class TickGenerator:
     """Produces blocks of ticks in sequence. The same seed gives the same ticks."""
 
-    def __init__(self, seed: int, start: datetime, rate_per_s: float) -> None:
+    def __init__(
+        self, seed: int, start: datetime, rate_per_s: float, first_trade_id: int = 1
+    ) -> None:
         if rate_per_s <= 0:
             raise ValueError("rate_per_s must be positive")
         self._rng = np.random.default_rng(seed)
         self._cursor_us = int(start.timestamp() * 1_000_000)
         self._rate = rate_per_s
         self._log_price = np.log(np.array(_BASE_PRICE, dtype=np.float64))
-        self._next_id = 1
+        self._next_id = first_trade_id
 
     @property
     def next_trade_id(self) -> int:

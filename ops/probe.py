@@ -37,16 +37,24 @@ async def one(
     }
 
 
-async def run(url: str, rate: float, timeout_s: float, out: Path, duration: float | None) -> None:
+async def run(
+    urls: list[str],
+    rate: float,
+    timeout_s: float,
+    out: Path,
+    duration: float | None,
+    keepalive: bool = False,
+) -> None:
+    """Send requests at `rate` per second, taking URLs from the list in turn."""
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(sig, stop.set)
     interval = 1.0 / rate
     pending: set[asyncio.Task[dict[str, Any]]] = set()
-    # A new connection per request: a deploy must not be hidden by a kept-alive connection
-    # to a replica that happens to survive.
-    connector = aiohttp.TCPConnector(force_close=True, limit=0)
+    # By default a new connection per request: a deploy must not be hidden by a kept-alive
+    # connection to a replica that happens to survive. The load test keeps connections.
+    connector = aiohttp.TCPConnector(force_close=not keepalive, limit=0)
     with out.open("w") as fh:
 
         def finished(task: asyncio.Task[dict[str, Any]]) -> None:
@@ -60,6 +68,7 @@ async def run(url: str, rate: float, timeout_s: float, out: Path, duration: floa
             while not stop.is_set():
                 if duration is not None and time.monotonic() - started >= duration:
                     break
+                url = urls[n % len(urls)]
                 task = asyncio.create_task(one(session, url, time.time(), timeout_s))
                 pending.add(task)
                 task.add_done_callback(finished)
@@ -86,7 +95,7 @@ def main() -> None:
     parser.add_argument("--duration", type=float, default=None)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    asyncio.run(run(args.url, args.rate, args.timeout, args.out, args.duration))
+    asyncio.run(run([args.url], args.rate, args.timeout, args.out, args.duration))
 
 
 if __name__ == "__main__":

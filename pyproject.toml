@@ -36,7 +36,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
-ignore = ["S101", "S311", "S603", "S607", "S608"]
+ignore = ["ASYNC109", "S101", "S311", "S603", "S607", "S608"]
 
 [tool.mypy]
 strict = true

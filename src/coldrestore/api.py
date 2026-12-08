@@ -28,8 +28,9 @@ _PG_INTERVAL: dict[str, str] = {
     "15m": "15 minutes",
     "1h": "1 hour",
 }
-# Routes that are not user traffic and do not count against the service level.
-_UNCOUNTED = ("/healthz", "/readyz", "/version", "/metrics", "/admin")
+# User traffic, which counts against the service level; and every path the service has.
+_COUNTED = frozenset({"/bars", "/events"})
+_KNOWN = _COUNTED | {"/healthz", "/readyz", "/version", "/metrics", "/admin/fault"}
 
 
 class Bar(BaseModel):
@@ -85,16 +86,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def measure(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
+        # The metric label is one of a fixed set, never the raw path: a caller cannot
+        # create new series by requesting paths that do not exist.
         path = request.url.path
-        counted = not path.startswith(_UNCOUNTED)
+        label = path if path in _KNOWN else "unmatched"
+        counted = path in _COUNTED
         started = time.perf_counter()
         if counted and state["error_rate"] > 0 and random.random() < state["error_rate"]:
             response: Response = Response(status_code=500, content="injected fault")
         else:
             response = await call_next(request)
         elapsed = time.perf_counter() - started
-        route = request.scope.get("route")
-        label = getattr(route, "path", path) if counted else path
         HTTP_REQUESTS.labels(route=label, code=str(response.status_code)).inc()
         HTTP_DURATION.labels(route=label).observe(elapsed)
         if counted:
