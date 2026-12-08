@@ -183,3 +183,54 @@ wrong and the report will say so.
 `PLAN.md` (this file), `REPORT.md`, `results/summary.json` and one result file per
 experiment, `src/coldrestore/` for the services, `deploy/` for both topologies,
 `experiments/` for the scripts that produce each result file, `runbooks/`, `tests/`.
+
+## Amendments
+
+### 8 December 2026, 22:05, before the first counted run
+
+1. **Smoke tests.** Each experiment is run once at its smallest setting before its
+   counted run, to find faults in the script. Smoke results are deleted and not reported
+   as results. What a smoke test revealed about the outcome is stated in the report
+   wherever a later decision could have been influenced by it.
+2. **The recovery target is a named restore point**, created by the writer immediately
+   after a batch commits, and recovery uses `recovery_target_name`. The plan said "a
+   named moment"; this fixes how it is named.
+3. **The alert test uses three api instances as its three repeats**, scraped by one
+   Prometheus, each with its own traffic, and waits for an hour of history with no failed
+   request before each test. Reason: the one-hour window divides by whatever history
+   exists, so a test on a fresh Prometheus fires far sooner than it would in production.
+   The alert has no `for` clause; scrape and evaluation are every 15 seconds.
+4. **The alert rule and the pipeline's tools** (syft, trivy, cosign) run from container
+   images pinned by digest.
+
+### 8 December 2026, 23:50, after experiments 1 and 2 and the first alert test
+
+5. **Experiments 1 and 2 ran beside the alert rig.** I had assumed 150 requests a second
+   was a negligible load. It was about 2.5 of this machine's 8 cores (three api
+   processes, three clients, the database and Docker's port forwarding). Experiments 1
+   and 2 are reported as run, with that stated. Experiment 1 is run a second time at the
+   end with nothing else running, and both sets of figures are reported.
+6. **The alert rig is stopped while the other experiments run**, and the 5% test runs
+   alone afterwards. Reason: with the machine overloaded, real requests to the rig took
+   longer than 300 ms and counted against the service level, so the rig never reached a
+   clean hour. The total-failure test had already run, from a clean hour, and stands.
+7. **The first attempt at experiment 3 was stopped and discarded** for the same reason
+   (machine overloaded, swap full, a query that took 0.4 s at 1 million rows taking 46 s
+   at 20 million). No figure from it was kept.
+8. **The k3s nodes run with lowered disk-pressure thresholds.** The machine's disk is
+   97% full and the kubelet's defaults (10% free) left every node unschedulable.
+9. **The database is attached to the cluster's network** and the api pods reach it by
+   name. The plan had it reached through the host.
+10. **Process recovery time is measured from the kill command to the first success after
+    the first failed request**, and is zero when no request fails. The plan's wording
+    ("to the next successful request") would have counted requests that succeeded in the
+    fraction of a second before the kill landed. The time of the last failed request is
+    reported beside it.
+11. **Before each k3s kill repeat both pods are replaced**, so that every repeat measures
+    a first crash. A pod that has crashed is restarted with a growing delay (10 s, 20 s,
+    40 s) for ten minutes afterwards; the report says so and does not measure it.
+12. **What the smoke tests showed.** One pass of deploy, rollback and kill on each arm,
+    and one node stop with the 10-second tolerance. They showed arm (a) dropping about
+    five seconds of requests per deploy, arms (b) and (c) dropping none, and a node stop
+    failing about 40% of requests for 45 seconds. No prediction was changed and no
+    setting was tuned after seeing them.
