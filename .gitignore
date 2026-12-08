@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+# Generated data, backups, secrets and local tool binaries are never committed.
+data/
+secrets/
+.bin/
