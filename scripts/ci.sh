@@ -62,9 +62,12 @@ sign() {
     [ -s secrets/cosign.key ] || docker run --rm -e COSIGN_PASSWORD="" -v "$PWD/secrets:/keys" \
         -w /keys --user "$(id -u):$(id -g)" "$COSIGN" generate-key-pair
     local ref; ref=$(cat "$OUT/image.ref")
-    docker run --rm --network host -e COSIGN_PASSWORD="" -v "$PWD/secrets:/keys:ro" "$COSIGN" \
+    # The private key is readable by its owner only, so the signer runs as the owner.
+    local me; me="$(id -u):$(id -g)"
+    docker run --rm --network host --user "$me" -e COSIGN_PASSWORD="" -e HOME=/tmp \
+        -v "$PWD/secrets:/keys:ro" "$COSIGN" \
         sign --yes --key /keys/cosign.key --tlog-upload=false --allow-insecure-registry "$ref"
-    docker run --rm --network host -v "$PWD/secrets:/keys:ro" "$COSIGN" \
+    docker run --rm --network host --user "$me" -e HOME=/tmp -v "$PWD/secrets:/keys:ro" "$COSIGN" \
         verify --key /keys/cosign.pub --insecure-ignore-tlog --allow-insecure-registry "$ref" >/dev/null
 }
 
