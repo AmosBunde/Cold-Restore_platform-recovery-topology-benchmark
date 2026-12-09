@@ -1,0 +1,100 @@
+{
+  "layouts": [
+    {
+      "bytes": 2244485120,
+      "bytes_per_row": 112.2,
+      "layout": "plain",
+      "load": {
+        "copy_seconds": 166.39,
+        "rows_per_second": 120200
+      },
+      "recent_window_ms": {
+        "n": 200,
+        "p50": 5.4,
+        "p95": 18.65
+      },
+      "retention": {
+        "bytes_after": 2244485120,
+        "bytes_after_vacuum": 2244108288,
+        "method": "DELETE",
+        "rows_expected": 5000000,
+        "rows_removed": 5000000,
+        "seconds": 11.277,
+        "vacuum_seconds": 4.34
+      },
+      "rows": 20000000,
+      "whole_range_ms": {
+        "n": 10,
+        "p50": 9297.2,
+        "p95": 10452.6
+      }
+    },
+    {
+      "bytes": 3065192448,
+      "bytes_per_row": 153.3,
+      "layout": "hypertable",
+      "load": {
+        "copy_seconds": 243.9,
+        "rows_per_second": 82000
+      },
+      "recent_window_ms": {
+        "n": 200,
+        "p50": 13.98,
+        "p95": 31.95
+      },
+      "retention": {
+        "bytes_after": 2301960192,
+        "method": "drop_chunks",
+        "rows_expected": 5000000,
+        "rows_removed": 5000000,
+        "seconds": 0.1033
+      },
+      "rows": 20000000,
+      "whole_range_ms": {
+        "n": 10,
+        "p50": 13654.8,
+        "p95": 15895.7
+      }
+    },
+    {
+      "bytes": 360726528,
+      "bytes_per_row": 18.0,
+      "layout": "compressed",
+      "load": {
+        "compress_seconds": 64.41,
+        "copy_seconds": 244.27,
+        "rows_per_second": 81877
+      },
+      "recent_window_ms": {
+        "n": 200,
+        "p50": 5.99,
+        "p95": 17.48
+      },
+      "retention": {
+        "bytes_after": 270557184,
+        "method": "drop_chunks",
+        "rows_expected": 5000000,
+        "rows_removed": 5000000,
+        "seconds": 0.5238
+      },
+      "rows": 20000000,
+      "whole_range_ms": {
+        "n": 10,
+        "p50": 3795.6,
+        "p95": 4354.2
+      }
+    }
+  ],
+  "live_sample": {
+    "bytes_compressed": 737280,
+    "bytes_uncompressed_hypertable": 5480448,
+    "ratio": 7.43,
+    "rows": 35255
+  },
+  "machine": {
+    "free_disk_gb": 14.5,
+    "load_1m": 5.4,
+    "load_5m": 5.36,
+    "recorded_at": "2026-12-09T00:12:47+0300"
+  }
+}

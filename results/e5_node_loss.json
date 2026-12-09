@@ -1,0 +1,223 @@
+{
+  "machine": {
+    "free_disk_gb": 13.0,
+    "load_1m": 10.77,
+    "load_5m": 9.43,
+    "recorded_at": "2026-12-09T01:31:55+0300"
+  },
+  "runs": [
+    {
+      "failed": 1206,
+      "failed_share_first_60s": 0.402,
+      "failure_kinds": [
+        "ClientOSError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 48.94,
+      "repeat": 0,
+      "requests": 18029,
+      "seconds_to_last_failure": 49.152,
+      "seconds_to_next_success": 0.23,
+      "seconds_until_pod_marked_not_ready": 49.3,
+      "seconds_until_two_replicas_ready": 354.9,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "default"
+    },
+    {
+      "failed": 1377,
+      "failed_share_first_60s": 0.459,
+      "failure_kinds": [
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 53.04,
+      "repeat": 1,
+      "requests": 18250,
+      "seconds_to_last_failure": 53.21,
+      "seconds_to_next_success": 0.189,
+      "seconds_until_pod_marked_not_ready": 53.4,
+      "seconds_until_two_replicas_ready": 359.4,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "default"
+    },
+    {
+      "failed": 1227,
+      "failed_share_first_60s": 0.4091,
+      "failure_kinds": [
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 49.0,
+      "repeat": 2,
+      "requests": 18043,
+      "seconds_to_last_failure": 49.42,
+      "seconds_to_next_success": 0.481,
+      "seconds_until_pod_marked_not_ready": 49.7,
+      "seconds_until_two_replicas_ready": 355.3,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "default"
+    },
+    {
+      "failed": 1301,
+      "failed_share_first_60s": 0.4337,
+      "failure_kinds": [
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 52.98,
+      "repeat": 3,
+      "requests": 18233,
+      "seconds_to_last_failure": 53.11,
+      "seconds_to_next_success": 0.151,
+      "seconds_until_pod_marked_not_ready": 53.5,
+      "seconds_until_two_replicas_ready": 359.1,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "default"
+    },
+    {
+      "failed": 1195,
+      "failed_share_first_60s": 0.3983,
+      "failure_kinds": [
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 47.54,
+      "repeat": 4,
+      "requests": 18023,
+      "seconds_to_last_failure": 47.667,
+      "seconds_to_next_success": 0.146,
+      "seconds_until_pod_marked_not_ready": 48.1,
+      "seconds_until_two_replicas_ready": 354.8,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "default"
+    },
+    {
+      "failed": 1136,
+      "failed_share_first_60s": 0.3787,
+      "failure_kinds": [
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 44.44,
+      "repeat": 0,
+      "requests": 3300,
+      "seconds_to_last_failure": 44.622,
+      "seconds_to_next_success": 0.343,
+      "seconds_until_pod_marked_not_ready": 45.2,
+      "seconds_until_two_replicas_ready": 60.3,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "10"
+    },
+    {
+      "failed": 1262,
+      "failed_share_first_60s": 0.4197,
+      "failure_kinds": [
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 62.4,
+      "repeat": 1,
+      "requests": 3672,
+      "seconds_to_last_failure": 60.49,
+      "seconds_to_next_success": 0.331,
+      "seconds_until_pod_marked_not_ready": 50.8,
+      "seconds_until_two_replicas_ready": 67.8,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "10"
+    },
+    {
+      "failed": 1295,
+      "failed_share_first_60s": 0.4313,
+      "failure_kinds": [
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 53.8,
+      "repeat": 2,
+      "requests": 3678,
+      "seconds_to_last_failure": 52.268,
+      "seconds_to_next_success": 0.267,
+      "seconds_until_pod_marked_not_ready": 52.5,
+      "seconds_until_two_replicas_ready": 67.9,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "10"
+    },
+    {
+      "failed": 1227,
+      "failed_share_first_60s": 0.409,
+      "failure_kinds": [
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 49.56,
+      "repeat": 3,
+      "requests": 3610,
+      "seconds_to_last_failure": 49.823,
+      "seconds_to_next_success": 0.282,
+      "seconds_until_pod_marked_not_ready": 49.9,
+      "seconds_until_two_replicas_ready": 66.6,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "10"
+    },
+    {
+      "failed": 1293,
+      "failed_share_first_60s": 0.431,
+      "failure_kinds": [
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 51.88,
+      "repeat": 4,
+      "requests": 3653,
+      "seconds_to_last_failure": 51.973,
+      "seconds_to_next_success": 0.113,
+      "seconds_until_pod_marked_not_ready": 52.2,
+      "seconds_until_two_replicas_ready": 67.5,
+      "stopped_node": "k3d-cr-agent-0",
+      "toleration": "10"
+    }
+  ],
+  "toleration_10": {
+    "failed_requests": {
+      "max": 1295.0,
+      "median": 1262.0,
+      "min": 1136.0,
+      "n": 5
+    },
+    "failed_share_first_60s": {
+      "max": 0.431,
+      "median": 0.42,
+      "min": 0.379,
+      "n": 5
+    },
+    "seconds_until_two_replicas_ready": {
+      "max": 67.9,
+      "median": 67.5,
+      "min": 60.3,
+      "n": 5
+    }
+  },
+  "toleration_default": {
+    "failed_requests": {
+      "max": 1377.0,
+      "median": 1227.0,
+      "min": 1195.0,
+      "n": 5
+    },
+    "failed_share_first_60s": {
+      "max": 0.459,
+      "median": 0.409,
+      "min": 0.398,
+      "n": 5
+    },
+    "seconds_until_two_replicas_ready": {
+      "max": 359.4,
+      "median": 355.3,
+      "min": 354.8,
+      "n": 5
+    }
+  }
+}

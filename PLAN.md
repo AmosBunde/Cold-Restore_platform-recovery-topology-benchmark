@@ -234,3 +234,31 @@ experiment, `src/coldrestore/` for the services, `deploy/` for both topologies,
     five seconds of requests per deploy, arms (b) and (c) dropping none, and a node stop
     failing about 40% of requests for 45 seconds. No prediction was changed and no
     setting was tuned after seeing them.
+
+### 9 December 2026, 02:05, after experiments 3 to 7 and 9
+
+13. **The load test found a defect before it measured anything.** Its first run failed
+    every request: `/bars` passed the bucket width to the database as text, which the
+    driver rejects for an interval parameter. The unit tests had not caught it because
+    none ran the query against a database. The fix went into image v3, and v3 is the
+    "before" image for experiment 7. The failed run is kept in `data/`, not in `results/`.
+14. **The deploy, kill and node-loss probes request `/healthz`**, which does not touch the
+    database. This is why the defect in item 13 did not show in experiments 4 and 5.
+    Those experiments measure whether a request reaches a live replica; they say nothing
+    about requests that need the database.
+15. **The profile pointed at the database, so the fix is to the schema.** At the first
+    failing rate the api process used 0.6 of its one core and the database 5.5 cores.
+    The fix (image v4) stops TimescaleDB creating its default index on time alone, and
+    drops it where it exists. The load ladder has steps of 25 to 100 requests a second,
+    so capacity is known only to the nearest step.
+16. **"Cold" for the pipeline means `docker build --no-cache --pull`.** Base image layers
+    and the tool images were already on the machine. A first run on a new machine was
+    not measured locally; the hosted runner figure is the nearest thing to it.
+17. **Experiment 1 was run a second time** with the alert rig and the cluster stopped,
+    into `results/e1_pitr_quiet.json`. Both runs are reported. The machine still carried
+    a load of 6 to 9 from unrelated work, which could not be stopped.
+18. **The second run of experiment 1 stopped before the 20-million-row size.** The disk
+    had 1.4 GB free and the experiment's own guard refused to start a step that needs
+    4 GB. The second run therefore covers 1 and 5 million rows only (12 restores). It was
+    not repeated, because the space could not be made without removing other people's
+    data. Finished experiment databases were removed afterwards to free space.

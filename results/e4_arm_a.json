@@ -1,0 +1,533 @@
+{
+  "arm": "arm-a",
+  "machine": {
+    "free_disk_gb": 14.4,
+    "load_1m": 4.57,
+    "load_5m": 5.07,
+    "recorded_at": "2026-12-09T00:20:09+0300"
+  },
+  "probe_rate_rps": 50.0,
+  "runs": [
+    {
+      "arm": "arm-a",
+      "failed": 149,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.96,
+      "kind": "deploy",
+      "repeat": 0,
+      "requests": 490,
+      "seconds": 4.03
+    },
+    {
+      "arm": "arm-a",
+      "failed": 156,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.1,
+      "kind": "rollback",
+      "repeat": 0,
+      "requests": 487,
+      "seconds": 4.12
+    },
+    {
+      "arm": "arm-a",
+      "failed": 160,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.18,
+      "kind": "deploy",
+      "repeat": 1,
+      "requests": 509,
+      "seconds": 4.43
+    },
+    {
+      "arm": "arm-a",
+      "failed": 160,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.18,
+      "kind": "rollback",
+      "repeat": 1,
+      "requests": 522,
+      "seconds": 4.46
+    },
+    {
+      "arm": "arm-a",
+      "failed": 154,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.06,
+      "kind": "deploy",
+      "repeat": 2,
+      "requests": 493,
+      "seconds": 4.05
+    },
+    {
+      "arm": "arm-a",
+      "failed": 161,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.2,
+      "kind": "rollback",
+      "repeat": 2,
+      "requests": 526,
+      "seconds": 4.55
+    },
+    {
+      "arm": "arm-a",
+      "failed": 154,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.06,
+      "kind": "deploy",
+      "repeat": 3,
+      "requests": 495,
+      "seconds": 4.11
+    },
+    {
+      "arm": "arm-a",
+      "failed": 153,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.04,
+      "kind": "rollback",
+      "repeat": 3,
+      "requests": 501,
+      "seconds": 4.29
+    },
+    {
+      "arm": "arm-a",
+      "failed": 129,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.56,
+      "kind": "deploy",
+      "repeat": 4,
+      "requests": 465,
+      "seconds": 3.58
+    },
+    {
+      "arm": "arm-a",
+      "failed": 149,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.96,
+      "kind": "rollback",
+      "repeat": 4,
+      "requests": 488,
+      "seconds": 3.98
+    },
+    {
+      "arm": "arm-a",
+      "failed": 164,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.26,
+      "kind": "deploy",
+      "repeat": 5,
+      "requests": 510,
+      "seconds": 4.32
+    },
+    {
+      "arm": "arm-a",
+      "failed": 164,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.26,
+      "kind": "rollback",
+      "repeat": 5,
+      "requests": 504,
+      "seconds": 4.32
+    },
+    {
+      "arm": "arm-a",
+      "failed": 162,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.22,
+      "kind": "deploy",
+      "repeat": 6,
+      "requests": 504,
+      "seconds": 4.27
+    },
+    {
+      "arm": "arm-a",
+      "failed": 158,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.14,
+      "kind": "rollback",
+      "repeat": 6,
+      "requests": 488,
+      "seconds": 4.17
+    },
+    {
+      "arm": "arm-a",
+      "failed": 129,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.56,
+      "kind": "deploy",
+      "repeat": 7,
+      "requests": 474,
+      "seconds": 3.66
+    },
+    {
+      "arm": "arm-a",
+      "failed": 126,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.5,
+      "kind": "rollback",
+      "repeat": 7,
+      "requests": 478,
+      "seconds": 3.78
+    },
+    {
+      "arm": "arm-a",
+      "failed": 126,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.5,
+      "kind": "deploy",
+      "repeat": 8,
+      "requests": 465,
+      "seconds": 3.45
+    },
+    {
+      "arm": "arm-a",
+      "failed": 121,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.4,
+      "kind": "rollback",
+      "repeat": 8,
+      "requests": 462,
+      "seconds": 3.3
+    },
+    {
+      "arm": "arm-a",
+      "failed": 187,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.72,
+      "kind": "deploy",
+      "repeat": 9,
+      "requests": 534,
+      "seconds": 4.94
+    },
+    {
+      "arm": "arm-a",
+      "failed": 129,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError"
+      ],
+      "first_to_last_failure_seconds": 2.56,
+      "kind": "rollback",
+      "repeat": 9,
+      "requests": 493,
+      "seconds": 3.88
+    },
+    {
+      "arm": "arm-a",
+      "failed": 163,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.24,
+      "kind": "kill",
+      "repeat": 0,
+      "replica_ready_again_seconds": 3.6,
+      "requests": 458,
+      "seconds_to_last_failure": 3.543,
+      "seconds_to_next_success": 3.562
+    },
+    {
+      "arm": "arm-a",
+      "failed": 156,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.1,
+      "kind": "kill",
+      "repeat": 1,
+      "replica_ready_again_seconds": 3.52,
+      "requests": 458,
+      "seconds_to_last_failure": 3.43,
+      "seconds_to_next_success": 3.451
+    },
+    {
+      "arm": "arm-a",
+      "failed": 143,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.84,
+      "kind": "kill",
+      "repeat": 2,
+      "replica_ready_again_seconds": 3.05,
+      "requests": 436,
+      "seconds_to_last_failure": 2.987,
+      "seconds_to_next_success": 3.008
+    },
+    {
+      "arm": "arm-a",
+      "failed": 156,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.1,
+      "kind": "kill",
+      "repeat": 3,
+      "replica_ready_again_seconds": 3.55,
+      "requests": 456,
+      "seconds_to_last_failure": 3.382,
+      "seconds_to_next_success": 3.403
+    },
+    {
+      "arm": "arm-a",
+      "failed": 161,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.2,
+      "kind": "kill",
+      "repeat": 4,
+      "replica_ready_again_seconds": 3.56,
+      "requests": 462,
+      "seconds_to_last_failure": 3.51,
+      "seconds_to_next_success": 3.53
+    },
+    {
+      "arm": "arm-a",
+      "failed": 147,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.92,
+      "kind": "kill",
+      "repeat": 5,
+      "replica_ready_again_seconds": 3.13,
+      "requests": 440,
+      "seconds_to_last_failure": 3.05,
+      "seconds_to_next_success": 3.069
+    },
+    {
+      "arm": "arm-a",
+      "failed": 158,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.14,
+      "kind": "kill",
+      "repeat": 6,
+      "replica_ready_again_seconds": 3.33,
+      "requests": 442,
+      "seconds_to_last_failure": 3.253,
+      "seconds_to_next_success": 3.274
+    },
+    {
+      "arm": "arm-a",
+      "failed": 151,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 3.0,
+      "kind": "kill",
+      "repeat": 7,
+      "replica_ready_again_seconds": 3.35,
+      "requests": 446,
+      "seconds_to_last_failure": 3.242,
+      "seconds_to_next_success": 3.263
+    },
+    {
+      "arm": "arm-a",
+      "failed": 143,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.84,
+      "kind": "kill",
+      "repeat": 8,
+      "replica_ready_again_seconds": 3.22,
+      "requests": 441,
+      "seconds_to_last_failure": 3.138,
+      "seconds_to_next_success": 3.159
+    },
+    {
+      "arm": "arm-a",
+      "failed": 121,
+      "failure_kinds": [
+        "ClientConnectorError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "timeout"
+      ],
+      "first_to_last_failure_seconds": 2.4,
+      "kind": "kill",
+      "repeat": 9,
+      "replica_ready_again_seconds": 2.68,
+      "requests": 411,
+      "seconds_to_last_failure": 2.621,
+      "seconds_to_next_success": 2.641
+    }
+  ],
+  "summary": {
+    "deploy": {
+      "failed_requests": {
+        "max": 187.0,
+        "median": 154.0,
+        "min": 126.0,
+        "n": 10
+      },
+      "runs_with_any_failure": 10,
+      "seconds": {
+        "max": 4.94,
+        "median": 4.08,
+        "min": 3.45,
+        "n": 10
+      }
+    },
+    "kill": {
+      "failed_requests": {
+        "max": 163.0,
+        "median": 153.5,
+        "min": 121.0,
+        "n": 10
+      },
+      "replica_ready_again_seconds": {
+        "max": 3.6,
+        "median": 3.34,
+        "min": 2.68,
+        "n": 10
+      },
+      "seconds_to_next_success": {
+        "max": 3.562,
+        "median": 3.268,
+        "min": 2.641,
+        "n": 10
+      }
+    },
+    "rollback": {
+      "failed_requests": {
+        "max": 164.0,
+        "median": 154.5,
+        "min": 121.0,
+        "n": 10
+      },
+      "runs_with_any_failure": 10,
+      "seconds": {
+        "max": 4.55,
+        "median": 4.145,
+        "min": 3.3,
+        "n": 10
+      }
+    }
+  },
+  "v1": "sha256:757b01dd1669f6b1a4a64fd037d0073d325e3bce1bf880522664e585d942a669",
+  "v2": "sha256:c605b1e08a99e2ce151956eda277928ba342dcb4bdb601186c1ddb160d7baff7"
+}

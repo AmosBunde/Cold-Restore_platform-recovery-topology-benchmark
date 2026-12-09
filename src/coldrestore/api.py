@@ -9,7 +9,7 @@ import signal
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal
 
 import asyncpg
@@ -22,11 +22,12 @@ from coldrestore.db import create_pool
 from coldrestore.metrics import HTTP_DURATION, HTTP_REQUESTS, SLI_REQUESTS, SLOW_SECONDS
 
 Interval = Literal["1m", "5m", "15m", "1h"]
-_PG_INTERVAL: dict[str, str] = {
-    "1m": "1 minute",
-    "5m": "5 minutes",
-    "15m": "15 minutes",
-    "1h": "1 hour",
+# asyncpg binds an interval parameter from a timedelta, not from text.
+_PG_INTERVAL: dict[str, timedelta] = {
+    "1m": timedelta(minutes=1),
+    "5m": timedelta(minutes=5),
+    "15m": timedelta(minutes=15),
+    "1h": timedelta(hours=1),
 }
 # User traffic, which counts against the service level; and every path the service has.
 _COUNTED = frozenset({"/bars", "/events"})

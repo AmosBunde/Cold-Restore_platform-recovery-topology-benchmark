@@ -88,3 +88,12 @@ async def test_fault_endpoint_absent_unless_enabled(monkeypatch: pytest.MonkeyPa
         transport = httpx.ASGITransport(app=app)
         async with httpx.AsyncClient(transport=transport, base_url="http://t") as c:
             assert (await c.post("/admin/fault", json={"error_rate": 0.5})).status_code == 404
+
+
+def test_bucket_widths_are_time_spans() -> None:
+    # asyncpg rejects text for an interval parameter; every /bars request failed on this.
+    from datetime import timedelta
+
+    from coldrestore.api import _PG_INTERVAL
+
+    assert all(isinstance(width, timedelta) for width in _PG_INTERVAL.values())

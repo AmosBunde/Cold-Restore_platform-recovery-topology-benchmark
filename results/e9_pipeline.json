@@ -1,0 +1,15 @@
+{
+  "unit": "seconds",
+  "local_cold": {"lint": 0.0, "format": 0.0, "types": 0.5, "tests": 1.7, "pinned": 0.0, "build": 39.8, "sbom": 7.3, "scan": 34.3, "sign": 8.0, "total": 91.8, "load_1m": 7.57},
+  "local_warm": [
+    {"lint": 0.0, "format": 0.0, "types": 0.3, "tests": 1.1, "pinned": 0.0, "build": 7.0, "sbom": 4.2, "scan": 0.9, "sign": 7.8, "total": 21.3, "load_1m": 6.25},
+    {"lint": 0.0, "format": 0.0, "types": 0.3, "tests": 1.2, "pinned": 0.0, "build": 5.0, "sbom": 3.4, "scan": 0.6, "sign": 5.6, "total": 16.2, "load_1m": 5.79}
+  ],
+  "hosted_runner": {"lint": 0.1, "format": 0.0, "types": 5.1, "tests": 2.7, "pinned": 0.0, "build": 21.5, "sbom": 4.7, "scan": 15.5, "sign": 4.1, "total": 53.8},
+  "notes": [
+    "Cold means docker build --no-cache --pull. The base image layers and the tool images (syft, trivy, cosign) were already on the machine, so this is not a first run on a new machine.",
+    "The dependency virtual environment existed for every local run; lint, types and tests ran from it.",
+    "One cold run and two warm runs. The hosted figure is one run on a GitHub-hosted runner, recorded on 8 Dec 2026."
+  ],
+  "recorded_at": "2026-12-09T02:00:00+0300"
+}

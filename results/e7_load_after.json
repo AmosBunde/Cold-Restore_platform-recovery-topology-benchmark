@@ -1,0 +1,140 @@
+{
+  "api_cpu_limit": 1,
+  "capacity_rps": 200,
+  "cpu_after_profile": [
+    "cr-exp-load-api 103.88%",
+    "cr-exp-load-db 1.31%",
+    ""
+  ],
+  "image": "sha256:28c5ae8b047a880e4a97613548afa5d3920c3adaed01d842d1da9a34690b57d2",
+  "label": "after",
+  "limit_p99_ms": 300.0,
+  "machine": {
+    "free_disk_gb": 10.9,
+    "load_1m": 9.75,
+    "load_5m": 8.8,
+    "recorded_at": "2026-12-09T01:43:47+0300"
+  },
+  "profile_at_rps": 300,
+  "profile_top_frames": [
+    {
+      "frame": "_worker (concurrent/futures/thread.py:90)",
+      "self_share": 0.093,
+      "total_share": 0.093
+    },
+    {
+      "frame": "wrap_app_handling_exceptions.<locals>.wrapped_app (starlette/_exception_handler.py:31)",
+      "self_share": 0.07,
+      "total_share": 0.07
+    },
+    {
+      "frame": "AsyncExitStack.__aenter__ (contextlib.py:704)",
+      "self_share": 0.055,
+      "total_share": 0.055
+    },
+    {
+      "frame": "Event.__init__ (asyncio/locks.py:166)",
+      "self_share": 0.038,
+      "total_share": 0.038
+    },
+    {
+      "frame": "TaskGroup.start_soon (anyio/abc/_tasks.py:137)",
+      "self_share": 0.023,
+      "total_share": 0.023
+    },
+    {
+      "frame": "updatecache (linecache.py:96)",
+      "self_share": 0.021,
+      "total_share": 0.021
+    },
+    {
+      "frame": "open (tokenize.py:457)",
+      "self_share": 0.016,
+      "total_share": 0.016
+    },
+    {
+      "frame": "H11Protocol.handle_events (uvicorn/protocols/http/h11_impl.py:210)",
+      "self_share": 0.016,
+      "total_share": 0.016
+    },
+    {
+      "frame": "StreamHandler.emit (logging/__init__.py:1163)",
+      "self_share": 0.015,
+      "total_share": 0.015
+    },
+    {
+      "frame": "_get_code_position (traceback.py:369)",
+      "self_share": 0.012,
+      "total_share": 0.012
+    },
+    {
+      "frame": "socket.accept (socket.py:295)",
+      "self_share": 0.011,
+      "total_share": 0.011
+    },
+    {
+      "frame": "socket._real_close (socket.py:499)",
+      "self_share": 0.011,
+      "total_share": 0.011
+    }
+  ],
+  "rows": 5000000,
+  "steps": [
+    {
+      "failed": 0,
+      "p50_ms": 15.2,
+      "p95_ms": 39.2,
+      "p99_ms": 58.0,
+      "rate_rps": 25,
+      "requests": 500
+    },
+    {
+      "failed": 0,
+      "p50_ms": 14.4,
+      "p95_ms": 35.2,
+      "p99_ms": 50.5,
+      "rate_rps": 50,
+      "requests": 1000
+    },
+    {
+      "failed": 0,
+      "p50_ms": 14.8,
+      "p95_ms": 44.9,
+      "p99_ms": 62.2,
+      "rate_rps": 75,
+      "requests": 1500
+    },
+    {
+      "failed": 0,
+      "p50_ms": 16.8,
+      "p95_ms": 45.6,
+      "p99_ms": 64.9,
+      "rate_rps": 100,
+      "requests": 2000
+    },
+    {
+      "failed": 0,
+      "p50_ms": 20.2,
+      "p95_ms": 111.7,
+      "p99_ms": 202.3,
+      "rate_rps": 150,
+      "requests": 3000
+    },
+    {
+      "failed": 0,
+      "p50_ms": 17.1,
+      "p95_ms": 137.5,
+      "p99_ms": 248.7,
+      "rate_rps": 200,
+      "requests": 4000
+    },
+    {
+      "failed": 511,
+      "p50_ms": 79.5,
+      "p95_ms": 2000.7,
+      "p99_ms": 2001.3,
+      "rate_rps": 300,
+      "requests": 6000
+    }
+  ]
+}

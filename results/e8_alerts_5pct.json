@@ -1,0 +1,35 @@
+{
+  "alert": "ApiErrorBudgetFastBurn",
+  "clean_hour_before_each_test": true,
+  "machine": {
+    "free_disk_gb": 8.3,
+    "load_1m": 3.15,
+    "load_5m": 2.88,
+    "recorded_at": "2026-12-09T03:38:41+0300"
+  },
+  "scrape_and_evaluation_interval_s": 15,
+  "seconds_to_alert_at_0.05": {
+    "max": 1077.5,
+    "median": 1077.5,
+    "min": 1047.5,
+    "n": 3
+  },
+  "tests": [
+    {
+      "error_rate": 0.05,
+      "instance": "api-obs-1:8000",
+      "seconds_to_alert": 1077.5
+    },
+    {
+      "error_rate": 0.05,
+      "instance": "api-obs-2:8000",
+      "seconds_to_alert": 1077.5
+    },
+    {
+      "error_rate": 0.05,
+      "instance": "api-obs-3:8000",
+      "seconds_to_alert": 1047.5
+    }
+  ],
+  "traffic_per_instance_rps": 50.0
+}

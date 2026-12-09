@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-09",
+  "predictions": {
+    "supported": [
+      2,
+      3,
+      8,
+      9,
+      10,
+      16
+    ],
+    "mixed": [
+      4,
+      6,
+      7,
+      11,
+      12,
+      13,
+      15
+    ],
+    "not_supported": [
+      1,
+      5,
+      14
+    ]
+  },
+  "deploy_seconds_median": {
+    "arm_a": 4.08,
+    "arm_b": 12.485,
+    "arm_c": 14.23
+  },
+  "failed_requests_per_deploy_median": {
+    "arm_a": 154,
+    "arm_b": 0,
+    "arm_c": 0
+  },
+  "failed_requests_per_kill_median": {
+    "arm_a": 153.5,
+    "arm_b": 0,
+    "arm_c": 11
+  },
+  "node_loss_seconds_to_two_replicas_median": {
+    "default": 355.3,
+    "toleration_10s": 67.5
+  },
+  "node_loss_failed_share_first_60s_median": {
+    "default": 0.409,
+    "toleration_10s": 0.42
+  },
+  "idle_overhead": {
+    "arm_b": {
+      "memory_mb": 27.7,
+      "cpu_percent": 0.39
+    },
+    "arm_c": {
+      "memory_mb": 928.2,
+      "cpu_percent": 17.58
+    }
+  },
+  "restores_exact": {
+    "first_run": "18 of 18",
+    "second_run": "12 of 12"
+  },
+  "recovery_seconds_median_20m": {
+    "plain": 8.54,
+    "compressed": 2.97
+  },
+  "lost_seconds_archive_only": {
+    "median": 13.3,
+    "max": 31.3
+  },
+  "lost_rows_streaming": 0,
+  "table_mb_20m": {
+    "plain": 2244,
+    "hypertable": 3065,
+    "compressed": 361
+  },
+  "capacity_rps": {
+    "before": 150,
+    "after": 200
+  },
+  "seconds_to_alert_median": {
+    "error_rate_1.0": 73.5,
+    "error_rate_0.05": 1077.5
+  },
+  "pipeline_seconds": {
+    "local_no_build_cache": 91.8,
+    "local_warm": [
+      21.3,
+      16.2
+    ],
+    "hosted_runner": 53.8
+  },
+  "source_files": "one file per experiment in this directory"
+}

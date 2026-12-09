@@ -66,9 +66,12 @@ async def apply_schema(conn: asyncpg.Connection[Any], layout: Layout) -> None:
     else:
         await conn.execute(
             "SELECT create_hypertable('ticks', 'ts', chunk_time_interval => interval '1 day',"
-            " if_not_exists => true)"
+            " if_not_exists => true, create_default_indexes => false)"
         )
         await conn.execute("CREATE INDEX IF NOT EXISTS ticks_symbol_ts ON ticks (symbol, ts)")
+        # TimescaleDB's default index on ts alone made the planner read every symbol's rows
+        # for a one-symbol window, because that index returns rows already in bucket order.
+        await conn.execute("DROP INDEX IF EXISTS ticks_ts_idx")
     if layout == "compressed":
         await conn.execute(
             "ALTER TABLE ticks SET (timescaledb.compress,"

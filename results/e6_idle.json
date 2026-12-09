@@ -1,0 +1,44 @@
+{
+  "arm-b": {
+    "api_replicas": {
+      "cpu_percent_of_one_core": 1.94,
+      "memory_mb": 88.8
+    },
+    "arm": "arm-b",
+    "interval_seconds": 10.0,
+    "machine": {
+      "free_disk_gb": 13.9,
+      "load_1m": 5.47,
+      "load_5m": 5.64,
+      "recorded_at": "2026-12-09T00:46:49+0300"
+    },
+    "orchestration_overhead": {
+      "cpu_percent_of_one_core": 0.39,
+      "memory_mb": 27.7
+    },
+    "samples": 30
+  },
+  "arm-c": {
+    "api_pods": {
+      "cpu_percent_of_one_core": 1.61,
+      "memory_mb": 87.8
+    },
+    "arm": "arm-c",
+    "interval_seconds": 10.0,
+    "machine": {
+      "free_disk_gb": 13.8,
+      "load_1m": 4.84,
+      "load_5m": 5.35,
+      "recorded_at": "2026-12-09T00:52:57+0300"
+    },
+    "node_containers": {
+      "cpu_percent_of_one_core": 19.19,
+      "memory_mb": 1016.0
+    },
+    "orchestration_overhead": {
+      "cpu_percent_of_one_core": 17.58,
+      "memory_mb": 928.2
+    },
+    "samples": 30
+  }
+}

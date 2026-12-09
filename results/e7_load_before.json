@@ -1,0 +1,132 @@
+{
+  "api_cpu_limit": 1,
+  "capacity_rps": 150,
+  "cpu_after_profile": [
+    "cr-exp-load-api 59.30%",
+    "cr-exp-load-db 552.15%",
+    ""
+  ],
+  "image": "sha256:0d9f0232c1e813564df209b3aecc97c74b19bb2c0e375045919f7aeadf81cb58",
+  "label": "before",
+  "limit_p99_ms": 300.0,
+  "machine": {
+    "free_disk_gb": 10.9,
+    "load_1m": 10.06,
+    "load_5m": 8.79,
+    "recorded_at": "2026-12-09T01:38:55+0300"
+  },
+  "profile_at_rps": 200,
+  "profile_top_frames": [
+    {
+      "frame": "_worker (concurrent/futures/thread.py:90)",
+      "self_share": 0.127,
+      "total_share": 0.127
+    },
+    {
+      "frame": "create_app.<locals>.bars (coldrestore/api.py:140)",
+      "self_share": 0.05,
+      "total_share": 0.087
+    },
+    {
+      "frame": "Pool._acquire.<locals>._acquire_impl (asyncpg/pool.py:995)",
+      "self_share": 0.038,
+      "total_share": 0.038
+    },
+    {
+      "frame": "BaseModel.__init__ (pydantic/main.py:280)",
+      "self_share": 0.035,
+      "total_share": 0.035
+    },
+    {
+      "frame": "_BaseExitStack.__init__ (contextlib.py:481)",
+      "self_share": 0.034,
+      "total_share": 0.034
+    },
+    {
+      "frame": "_SelectorSocketTransport.write (asyncio/selector_events.py:1075)",
+      "self_share": 0.03,
+      "total_share": 0.03
+    },
+    {
+      "frame": "_SelectorSocketTransport._read_ready__data_received (asyncio/selector_events.py:1027)",
+      "self_share": 0.028,
+      "total_share": 0.084
+    },
+    {
+      "frame": "_unquote_impl (urllib/parse.py:673)",
+      "self_share": 0.028,
+      "total_share": 0.028
+    },
+    {
+      "frame": "TypeAdapter.dump_json (pydantic/type_adapter.py:651)",
+      "self_share": 0.027,
+      "total_share": 0.027
+    },
+    {
+      "frame": "__create_fn__.<locals>.__init__ (<string>:6)",
+      "self_share": 0.022,
+      "total_share": 0.022
+    },
+    {
+      "frame": "Handle._run (asyncio/events.py:88)",
+      "self_share": 0.021,
+      "total_share": 0.858
+    },
+    {
+      "frame": "WeakKeyDictionary.get (weakref.py:452)",
+      "self_share": 0.019,
+      "total_share": 0.019
+    }
+  ],
+  "rows": 5000000,
+  "steps": [
+    {
+      "failed": 0,
+      "p50_ms": 35.2,
+      "p95_ms": 70.1,
+      "p99_ms": 99.8,
+      "rate_rps": 25,
+      "requests": 500
+    },
+    {
+      "failed": 0,
+      "p50_ms": 29.6,
+      "p95_ms": 56.6,
+      "p99_ms": 76.3,
+      "rate_rps": 50,
+      "requests": 1000
+    },
+    {
+      "failed": 0,
+      "p50_ms": 29.6,
+      "p95_ms": 57.5,
+      "p99_ms": 73.5,
+      "rate_rps": 75,
+      "requests": 1500
+    },
+    {
+      "failed": 0,
+      "p50_ms": 25.7,
+      "p95_ms": 60.4,
+      "p99_ms": 129.1,
+      "rate_rps": 100,
+      "requests": 2000
+    },
+    {
+      "failed": 0,
+      "p50_ms": 23.5,
+      "p95_ms": 55.3,
+      "p99_ms": 98.1,
+      "rate_rps": 150,
+      "requests": 3000
+    },
+    {
+      "failed": 8,
+      "p50_ms": 91.9,
+      "p95_ms": 910.9,
+      "p99_ms": 1455.0,
+      "rate_rps": 200,
+      "requests": 4000
+    }
+  ]
+}
